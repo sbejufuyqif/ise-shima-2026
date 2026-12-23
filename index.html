@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>伊勢志摩兩天一夜｜12/23–12/24</title>
+<style>
+:root{
+  --bg:#f4efe3; --paper:#fffdf6; --ink:#17283d; --muted:#5b6b7d;
+  --navy:#12304f; --navy2:#1b4a73; --sea:#2e7d8c; --gold:#e8a33d; --gold-soft:#fbeed3;
+  --line:#ddd2ba; --must:#b34724; --must-bg:#fbe7dd; --opt:#2e7d8c; --opt-bg:#e0f0f1;
+  --warn-bg:#fff3d6; --shadow:0 10px 28px rgba(18,48,79,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0c1a29;--paper:#132636;--ink:#eef3f6;--muted:#a9bccb;--navy:#0a2238;--navy2:#17456e;
+  --line:#2a4359;--gold-soft:#3a2f18;--must-bg:#42241a;--opt-bg:#173a40;--warn-bg:#38300f;--shadow:0 10px 28px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Noto Sans JP","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+html[lang="ja"] body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans TC",system-ui,sans-serif}
+a{color:var(--navy2)} @media(prefers-color-scheme:dark){a{color:#9fd0e8}}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 56px}
+/* hero */
+.hero{background:linear-gradient(180deg,#0d2c49 0%,#17456e 62%,#2e7d8c 130%);color:#f7f1de;border-radius:0 0 28px 28px;padding:34px 22px 26px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-46px;height:90px;background:radial-gradient(ellipse 60px 22px at 60px 30px,rgba(255,255,255,.20) 60%,transparent 61%),radial-gradient(ellipse 80px 26px at 200px 44px,rgba(255,255,255,.14) 60%,transparent 61%),radial-gradient(ellipse 70px 24px at 360px 30px,rgba(255,255,255,.18) 60%,transparent 61%),radial-gradient(ellipse 90px 28px at 540px 48px,rgba(255,255,255,.12) 60%,transparent 61%),radial-gradient(ellipse 70px 24px at 720px 32px,rgba(255,255,255,.16) 60%,transparent 61%)}
+.lantern{position:absolute;top:64px;right:22px;width:44px;height:58px;border-radius:46% 46% 46% 46%/38% 38% 38% 38%;background:radial-gradient(circle at 50% 42%,#ffe9b0,#f2b64f 70%,#d98f26);box-shadow:0 0 34px 10px rgba(242,182,79,.45)}
+.lantern::before,.lantern::after{content:"";position:absolute;left:50%;transform:translateX(-50%);width:20px;height:6px;background:#7a4b12;border-radius:3px}
+.lantern::before{top:-6px}.lantern::after{bottom:-6px}
+.hero .date{letter-spacing:.18em;font-size:.82rem;color:#ffd98a;font-weight:700;margin-top:16px}
+.hero h1{margin:.25rem 0 .4rem;font-size:clamp(1.7rem,6vw,2.6rem);line-height:1.25;max-width:12em}
+.hero p{margin:.2rem 0;max-width:38em;color:#e8eef2}
+.hero .verified{margin-top:14px;display:inline-block;background:rgba(255,253,246,.12);border:1px solid rgba(255,217,138,.55);border-radius:12px;padding:8px 12px;font-size:.88rem}
+/* language switch */
+.lang-switch{position:relative;z-index:2;display:inline-flex;align-items:center;gap:2px;background:rgba(255,253,246,.12);border:1px solid rgba(255,217,138,.55);border-radius:999px;padding:3px}
+.lang-switch button{margin:0;background:transparent;border:none;color:#f7f1de;padding:6px 14px;min-height:36px;border-radius:999px;font-size:.92rem}
+.lang-switch button[aria-pressed="true"]{background:#f2b64f;color:#12304f}
+.lang-switch .sep{color:rgba(247,241,222,.6);font-size:.85rem}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:.8rem;font-weight:700;border-radius:999px;padding:3px 11px;vertical-align:middle}
+.badge.must{background:var(--must-bg);color:var(--must)}
+.badge.opt{background:var(--opt-bg);color:var(--opt)}
+.badge.hard{background:var(--gold-soft);color:#96660f}
+@media(prefers-color-scheme:dark){.badge.hard{color:#ffd98a}}
+.badge.info{background:var(--paper);color:var(--muted);border:1px solid var(--line)}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);margin:14px -16px 0;padding:8px 16px;display:flex;gap:8px;flex-wrap:wrap}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;text-decoration:none;font-weight:700;font-size:.92rem;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:38px;display:inline-flex;align-items:center}
+section{margin-top:34px;scroll-margin-top:70px}
+h2{font-size:1.45rem;margin:0 0 4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h2 .day{color:var(--gold);font-size:.95rem;letter-spacing:.14em}
+.sub{color:var(--muted);margin:0 0 16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+.card h3{margin:0 0 8px;font-size:1.12rem;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.card p{margin:.35rem 0}
+ul{margin:.4rem 0;padding-left:1.25rem} li{margin:.28rem 0}
+.grid{display:grid;gap:14px}
+@media(min-width:760px){.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:1fr 1fr 1fr}}
+.map{display:inline-flex;align-items:center;gap:6px;margin-top:10px;text-decoration:none;font-weight:700;font-size:.9rem;border:1.5px solid var(--sea);color:var(--sea);border-radius:999px;padding:7px 14px;min-height:38px}
+.map::before{content:"◎"}
+.time{font-variant-numeric:tabular-nums;font-weight:800;color:var(--navy2)}
+@media(prefers-color-scheme:dark){.time{color:#ffd98a}}
+/* timeline */
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:flex;gap:14px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.tl li:last-child{border-bottom:none}
+.tl .t{flex:0 0 92px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--navy2)}
+@media(prefers-color-scheme:dark){.tl .t{color:#ffd98a}}
+.tl .d{flex:1}
+/* train options */
+.train{display:flex;gap:14px;align-items:flex-start}
+.train .big{font-size:1.5rem;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.2}
+.train .arrow{color:var(--gold);font-weight:900}
+.jp{background:var(--gold-soft);border-radius:14px;padding:14px 16px;font-size:1.02rem;line-height:1.9}
+button{font:inherit;cursor:pointer;min-height:40px;border-radius:999px;border:1.5px solid var(--navy2);background:var(--navy);color:#fff;font-weight:700;padding:8px 18px;margin-top:10px}
+button:active{transform:scale(.98)}
+.alert{background:var(--warn-bg);border:1px solid var(--gold);border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.alert b:first-child{color:#96660f}@media(prefers-color-scheme:dark){.alert b:first-child{color:#ffd98a}}
+.dashed{border:1.5px dashed var(--gold);background:transparent;box-shadow:none}
+.dashed h3{color:#96660f}@media(prefers-color-scheme:dark){.dashed h3{color:#ffd98a}}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:.4rem 0}
+.kv dt{font-weight:700;color:var(--muted)} .kv dd{margin:0}
+/* route tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{background:var(--paper);color:var(--ink);border-color:var(--line);margin-top:0}
+.tabs button[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.route{display:none}.route.on{display:block}
+.route ol{margin:.4rem 0;padding-left:1.4rem}.route li{margin:.4rem 0}
+/* return table -> stacked */
+.ret{display:grid;gap:10px}
+.ret .r{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.ret .r .big{font-size:1.15rem;font-weight:900;font-variant-numeric:tabular-nums}
+small{color:var(--muted)}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.92rem}
+footer ul{padding-left:1.1rem}
+footer a{display:inline-block;padding:4px 0}
+@media(max-width:520px){.tl .t{flex-basis:76px}.hero{padding:28px 18px 24px}.lantern{width:34px;height:46px;right:16px;top:70px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="lantern" aria-hidden="true"></div>
+  <div class="lang-switch" role="group" aria-label="語言 / 言語" data-i18n-aria="langSwitchAria">
+    <button type="button" data-lang-btn="zh-Hant" aria-pressed="true">中文</button><span class="sep" aria-hidden="true">｜</span><button type="button" data-lang-btn="ja" aria-pressed="false">日本語</button>
+  </div>
+  <div class="date">2026 · 12/23 WED — 12/24 THU</div>
+  <h1 data-i18n="heroTitle">伊勢志摩兩天一夜</h1>
+  <p data-i18n="heroIntro">大阪難波出發，先鳥羽、後伊勢。慢慢玩的選項池，只標硬性時間；重點先走，有時間再加。</p>
+  <p class="verified" data-i18n="heroVerified">資料查證：2026-12-23 上午，官方來源優先；空位與現場狀況以當日公告為準。</p>
+</header>
+
+<div class="wrap">
+<div class="legend" aria-label="標示說明" data-i18n-aria="legendAria">
+  <span class="badge must" data-i18n="badgeMust">★ 重點必去</span>
+  <span class="badge opt" data-i18n="badgeOpt">有時間再去</span>
+  <span class="badge hard" data-i18n="badgeHard">⏰ 硬性時間</span>
+  <span class="badge info" data-i18n="badgeInfo">虛線框 = 待確認</span>
+</div>
+
+<nav aria-label="頁內導覽" data-i18n-aria="navAria">
+  <a href="#go" data-i18n="navGo">去程買票</a><a href="#toba" data-i18n="navToba">12/23 鳥羽</a><a href="#stay" data-i18n="navStay">住宿</a>
+  <a href="#dinner" data-i18n="navDinner">晚餐</a><a href="#ise" data-i18n="navIse">12/24 伊勢</a><a href="#back" data-i18n="navBack">回程</a><a href="#check" data-i18n="navCheck">待確認</a>
+</nav>
+
+<section id="go">
+  <h2 data-i18n="goH2"><span class="day">DAY 1 · 12/23 週三</span>出發：大阪難波 → 鳥羽</h2>
+  <p class="sub" data-i18n="goSub">先買紙本まわりゃんせ、劃好位，再進改札。</p>
+
+  <div class="card">
+    <h3 data-i18n="goTlH3">⏰ 硬性時間軸（上午）</h3>
+    <ul class="tl">
+      <li><span class="t">09:30</span><span class="d"><span data-i18n="goTl1">抵達近鐵<strong>大阪難波站</strong>，找（近鐵）<strong>特急券売場</strong>：B2 改札階、東改札口與西改札口附近都有，窗口 <span class="time">5:30–23:20</span>。買好、劃好位再進改札。<br><small>改札內外精確位置待確認，現場看標示或問站員。</small></span>
+      <br><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E9%9B%A3%E6%B3%A2%E9%A7%85" data-i18n="mapOsakaNamba">Google 地圖：大阪難波駅</a></span></li>
+      <li><span class="t">10:10</span><span class="d" data-i18n="goTl2"><strong>普通特急</strong>大阪難波 → <span class="time">12:09</span> 鳥羽（直達）。<span class="badge must">★ 預計搭這班</span></span></li>
+      <li><span class="t">10:40</span><span class="d" data-i18n="goTl3"><strong>しまかぜ</strong>大阪難波 → <span class="time">12:31</span> 鳥羽（週三運行）。有位、且想把坐車當體驗才改，見下方比較。</span></li>
+      <li><span class="t">11:10</span><span class="d" data-i18n="goTl4">備案普通特急 → <span class="time">13:09</span> 鳥羽。</span></li>
+    </ul>
+    <p><small data-i18n="goTlNote">班次為平日時刻表，已查證；空位未確認，以窗口查詢為準。</small></p>
+  </div>
+
+  <div class="grid two">
+    <div class="card train">
+      <div>
+        <div class="big">10:10 <span class="arrow">→</span> 12:09</div>
+        <h3 data-i18n="train1H3">普通特急 <span class="badge must">★ 重點早到選這班</span></h3>
+        <p data-i18n="train1P">早到鳥羽，水族館時間最寬裕。まわりゃんせ的特急引換券直接涵蓋，不另加價。</p>
+      </div>
+    </div>
+    <div class="card train">
+      <div>
+        <div class="big">10:40 <span class="arrow">→</span> 12:31</div>
+        <h3 data-i18n="train2H3">しまかぜ <span class="badge opt">體驗優先才改</span></h3>
+        <p data-i18n="train2P">座椅間隔 125cm、有展望車輛與咖啡車輛，但抵達晚 22 分，且另付特別車両料金 <strong>¥1,050／人</strong>（窗口再確認）。有空位才考慮。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 data-i18n="passH3">紙本まわりゃんせ <span class="badge hard">大人 ¥12,100</span></h3>
+    <ul>
+      <li data-i18n="passLi1">販售至 12/26、使用至 12/29，<strong>開始日起 4 日有效</strong>；今天可買、可指定今天開始。</li>
+      <li data-i18n="passLi2">含往復特急引換券、松阪～賢島電車乗り放題、三重交通巴士（含 CANばす）＋かもめバス、定期船、<strong>23 設施入場</strong>（含鳥羽水族館、ミキモト真珠島）。</li>
+      <li data-i18n="passLi3">窗口可現金／信用卡。</li>
+      <li data-i18n="passLi4"><strong>回程劃位提醒：</strong>「かえり」引換券要在特急券窗口換券劃位，全席指定、不能直接上車；可在大阪難波買票時順便劃回程（回程時間還沒定也可以之後再劃）。</li>
+    </ul>
+    <p data-i18n="passSay"><strong>窗口這樣說（先問しまかぜ空位與加價，再決定搭哪班）：</strong></p>
+    <div class="jp" id="jpText" lang="ja">今日から使う紙の「まわりゃんせ」をください。行きは10時10分大阪難波発・鳥羽行きの特急で座席を指定したいのですが、その前に、10時40分発の「しまかぜ」に空席があるかと、「まわりゃんせ」で乗る場合の追加料金も教えてください。</div>
+    <button type="button" id="copyBtn" data-i18n="copyBtn">複製日文句</button>
+    <span id="copyMsg" role="status" style="margin-left:8px;color:var(--sea);font-weight:700"></span>
+  </div>
+</section>
+
+<section id="toba">
+  <h2 data-i18n="tobaH2"><span class="day">DAY 1 · 鳥羽</span>先寄物，再逛</h2>
+  <p class="sub" data-i18n="tobaSub">飯店入住 15:00 才開始，抵達後先在車站寄物，輕裝出發。</p>
+
+  <div class="alert" data-i18n="tobaWeather"><b>天氣 12/23：</b>白天晴轉多雲，約 12–14°C；傍晚後轉雨、夜間雨較明顯。帶折傘＋防風外套，晚餐不要拖太晚。</div>
+  <div class="alert" data-i18n="tobaClosure"><b>休館提醒：</b>鳥羽マルシェ週三公休；<strong>鳥羽1番街 12/23、12/24 休館</strong>（官方 12 月月曆）——不要排購物、吃飯或寄物在那裡。</div>
+
+  <div class="card">
+    <h3 data-i18n="luggageH3">行李寄放（鳥羽站）</h3>
+    <ul>
+      <li data-i18n="luggageLi1"><strong>鳥羽駅手荷物配送カウンター</strong>：近鐵鳥羽站 1 番出口附近，一時寄放 <strong>¥500／件</strong>、9:00–17:00、最晚寄放 16:00。</li>
+      <li data-i18n="luggageLi2">近鐵鳥羽站內也有 coin locker（官方只確認有；位置／價格／空位待確認）。</li>
+    </ul>
+    <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E9%B3%A5%E7%BE%BD%E9%A7%85" data-i18n="mapTobaStation">Google 地圖：鳥羽駅</a>
+  </div>
+
+  <div class="grid two">
+    <div class="card">
+      <h3 data-i18n="aquaH3">鳥羽水族館 <span class="badge must">★ 重點必去</span></h3>
+      <dl class="kv">
+        <dt data-i18n="dtTime">時間</dt><dd data-i18n="aquaTime"><span class="time">9:30–17:00</span>，最後入館 <span class="time">16:00</span>，年中無休</dd>
+        <dt data-i18n="dtAccess">交通</dt><dd data-i18n="aquaAccess">鳥羽站步行約 10 分</dd>
+        <dt data-i18n="dtEntry">入場</dt><dd data-i18n="aquaEntry">まわりゃんせ須在 <strong>1 樓售票窗口出示換入館券</strong>，不可直接持票入館</dd>
+      </dl>
+      <p data-i18n="aquaP">抵達鳥羽後的第一站，慢慢逛；逛完看時間再決定要不要加真珠島。</p>
+      <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E9%B3%A5%E7%BE%BD%E6%B0%B4%E6%97%8F%E9%A4%A8" data-i18n="mapAquarium">Google 地圖：鳥羽水族館</a>
+    </div>
+    <div class="card">
+      <h3 data-i18n="pearlH3">ミキモト真珠島 <span class="badge opt">有時間再去</span></h3>
+      <dl class="kv">
+        <dt data-i18n="dtTime">時間</dt><dd data-i18n="pearlTime">12/23 <span class="time">9:00–17:00</span>，售票至 16:00</dd>
+        <dt data-i18n="dtAccess">交通</dt><dd data-i18n="pearlAccess">鳥羽站步行約 5 分</dd>
+        <dt data-i18n="pearlDtAma">海女實演</dt><dd data-i18n="pearlAma"><span class="time">13:30／14:30／15:30／16:30</span>（荒天可能取消）</dd>
+        <dt data-i18n="pearlDtVisit">參觀</dt><dd data-i18n="pearlVisit">官方建議約 1.5–2 小時</dd>
+      </dl>
+      <p data-i18n="pearlP">紙本まわりゃんせ入場：在入口／售票處出示パスポート——<strong>待現場確認</strong>。</p>
+      <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E3%83%9F%E3%82%AD%E3%83%A2%E3%83%88%E7%9C%9F%E7%8F%A0%E5%B3%B6" data-i18n="mapPearl">Google 地圖：ミキモト真珠島</a>
+    </div>
+  </div>
+</section>
+
+<section id="stay">
+  <h2 data-i18n="stayH2"><span class="day">住宿</span>お宿行灯鳥羽</h2>
+  <p class="sub" data-i18n="staySub">三重県鳥羽市小浜町272-46 · 鳥羽站步行約 15 分／車程約 3 分</p>
+  <div class="card">
+    <dl class="kv">
+      <dt data-i18n="stayDtCheckin">入住</dt><dd data-i18n="stayCheckin"><span class="time">15:00–18:00</span>（最晚 18:00 前完成）</dd>
+      <dt data-i18n="stayDtCheckout">退房</dt><dd data-i18n="stayCheckout"><span class="time">11:00</span> 前</dd>
+      <dt data-i18n="stayDtRoom">房型</dt><dd data-i18n="stayRoom">標準海景雙床房 29㎡、禁菸、房內淋浴間（未列浴缸）、免費 Wi-Fi</dd>
+      <dt data-i18n="stayDtMeals">餐食</dt><dd data-i18n="stayMeals">含日式早餐、<strong>無晚餐</strong></dd>
+      <dt data-i18n="stayDtShuttle">接駁</dt><dd data-i18n="stayShuttle">免費接駁需<strong>事先預約／告知</strong>；迎接 <span class="time">14:45–18:00</span>、近鐵側 3 番出口，可能因運行狀況無法配合</dd>
+      <dt data-i18n="stayDtBath">大浴場</dt><dd data-i18n="stayBath"><span class="time">16:00–23:00</span>、隔天 <span class="time">6:00–10:00</span></dd>
+      <dt data-i18n="stayDtFree">免費服務</dt><dd data-i18n="stayFree">湯上がりアイス與 12 種飲品 24 小時免費；免費夜鳴拉麵（時間待飯店確認，見下方）</dd>
+    </dl>
+    <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E3%81%8A%E5%AE%BF%E8%A1%8C%E7%81%AF%E9%B3%A5%E7%BE%BD" data-i18n="mapHotel">Google 地圖：お宿行灯鳥羽</a>
+  </div>
+  <div class="card dashed">
+    <h3 data-i18n="stayCheckH3">住宿待確認（入住時問櫃台）</h3>
+    <ul>
+      <li data-i18n="stayCheck1">夜鳴拉麵時間：訂房方案確認有免費宵夜；非官方來源顯示 21:00–22:00，<strong>待飯店確認</strong>。</li>
+      <li data-i18n="stayCheck2">早餐時間官方說法不一致（7:30–9:00 LO 8:30／約款 7:00–9:00）：入住時確認，保守 <strong>08:30 前到餐廳</strong>。</li>
+      <li data-i18n="stayCheck3">退房送站未獲官方確認，入住時問櫃台。</li>
+      <li data-i18n="stayCheck4">入住前／退房後現場寄放行李官方未明寫，待櫃台確認。</li>
+      <li data-i18n="stayCheck5">鳥羽市宿泊稅每人每晚 ¥200（2026-04-01 起）；訂房是否已含待確認。入湯稅金額未確認，以現場公告為準，備少量日圓現金。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="dinner">
+  <h2 data-i18n="dinnerH2"><span class="day">DAY 1 晚餐</span>簡單吃就好</h2>
+  <p class="sub" data-i18n="dinnerSub">食量小、回飯店還有夜鳴拉麵；傍晚轉雨，晚餐不要拖太晚。</p>
+  <div class="grid three">
+    <div class="card">
+      <h3 data-i18n="osakayaH3">割烹料理 大阪屋 <span class="badge must">★ 首選</span></h3>
+      <p data-i18n="osakayaP1">鳥羽站步行約 5 分。週三營業，晚間 <span class="time">17:00–20:30</span>（OS 20:00），定休週四。</p>
+      <p data-i18n="osakayaP2">大海老フライ定食 2 隻 ¥2,750、單品 2 隻 ¥2,200，適合分食、份量好控制。</p>
+      <p><small data-i18n="osakayaNote">一般定食是否需預約，官方未明寫。</small></p>
+      <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%89%B2%E7%83%B9%E6%96%99%E7%90%86%E5%A4%A7%E9%98%AA%E5%B1%8B+%E9%B3%A5%E7%BE%BD" data-i18n="mapOsakaya">Google 地圖：大阪屋</a>
+    </div>
+    <div class="card">
+      <h3 data-i18n="tenbinH3">天びん屋本店 <span class="badge opt">備選</span></h3>
+      <p data-i18n="tenbinP">鳥羽站步行約 5 分。平台資料：週三晚間 <span class="time">17:00–21:30</span>（LO 21:00），定休週一。</p>
+      <p><small data-i18n="tenbinNote">預約說法不一致——出發前電話確認，不可保證免預約。</small></p>
+      <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A9%E3%81%B3%E3%82%93%E5%B1%8B%E6%9C%AC%E5%BA%97+%E9%B3%A5%E7%BE%BD" data-i18n="mapTenbin">Google 地圖：天びん屋本店</a>
+    </div>
+    <div class="card dashed">
+      <h3 data-i18n="hamabeH3">浜辺屋（小浜町）<span class="badge opt">近飯店</span></h3>
+      <p data-i18n="hamabeP">營業時間來源不一致：先電話確認 12/23 晚間是否接待、LO 與是否需預約，再決定去不去。</p>
+      <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E6%B5%9C%E8%BE%BA%E5%B1%8B+%E9%B3%A5%E7%BE%BD%E5%B0%8F%E6%B5%9C%E7%94%BA" data-i18n="mapHamabe">Google 地圖：浜辺屋</a>
+    </div>
+  </div>
+</section>
+
+<section id="ise">
+  <h2 data-i18n="iseH2"><span class="day">DAY 2 · 12/24 週四</span>伊勢：內宮＋おかげ横丁</h2>
+  <p class="sub" data-i18n="iseSub">重點先排滿，有時間再往外加。選一個版本看走法：</p>
+  <div class="alert" data-i18n="iseWeather"><b>天氣 12/24：</b>清晨可能有雨、後轉晴，最高約 15°C，風大（約 9 m/s）。防風保暖最重要，帶折傘。</div>
+
+  <div class="tabs" role="tablist" aria-label="12/24 路線版本" data-i18n-aria="tabsAria">
+    <button type="button" role="tab" aria-selected="true" data-route="r1" data-i18n="tabR1">★ 重點版</button>
+    <button type="button" role="tab" aria-selected="false" data-route="r2" data-i18n="tabR2">＋外宮版</button>
+    <button type="button" role="tab" aria-selected="false" data-route="r3" data-i18n="tabR3">全都去版（含二見）</button>
+  </div>
+
+  <div class="card route on" id="r1">
+    <h3 data-i18n="r1H3">★ 重點版：內宮＋おかげ横丁慢慢走</h3>
+    <ol>
+      <li data-i18n="r1Li1">退房後行李直接帶走（不要寄飯店再回拿，會繞路），寄<strong>伊勢市駅手荷物預かり所</strong>（JR 側出口左邊，¥600／件、9:00–17:30），或宇治山田站置物櫃（較多）。</li>
+      <li data-i18n="r1Li2"><strong>伊勢神宮內宮</strong>：12 月參拝 <span class="time">5:00–17:00</span>；御朱印 <span class="time">6:00–17:00</span> 在神楽殿（初穂料金額官方未標示，現場確認）。</li>
+      <li data-i18n="r1Li3"><strong>おかげ横丁</strong>：12 月 <span class="time">9:30–17:00</span>，個別店家不同，飲食多 LO 16:30。午餐在這裡簡單吃（見下）。</li>
+      <li data-i18n="r1Li4">內宮前搭巴士回伊勢市／宇治山田（約 10–20 分），取行李、劃回程特急。</li>
+    </ol>
+    <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E4%BC%8A%E5%8B%A2%E7%A5%9E%E5%AE%AE%E5%86%85%E5%AE%AE" data-i18n="mapNaiku">Google 地圖：伊勢神宮内宮</a>
+    <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E3%81%8A%E3%81%8B%E3%81%92%E6%A8%AA%E4%B8%81" data-i18n="mapOkage">Google 地圖：おかげ横丁</a>
+    <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E4%BC%8A%E5%8B%A2%E5%B8%82%E9%A7%85" data-i18n="mapIseshi">Google 地圖：伊勢市駅</a>
+  </div>
+
+  <div class="card route" id="r2">
+    <h3 data-i18n="r2H3">＋外宮版：有時間加一處，優先外宮</h3>
+    <ol>
+      <li data-i18n="r2Li1">行李寄伊勢市駅（同重點版）。</li>
+      <li data-i18n="r2Li2"><strong>伊勢神宮外宮</strong>：伊勢市站步行約 5 分，參拜約 30 分；御朱印 6:00–17:00 在神楽殿。</li>
+      <li data-i18n="r2Li3">外宮 → 內宮巴士 10–19 分、班次密集，幾乎不繞路。</li>
+      <li data-i18n="r2Li4"><strong>內宮＋おかげ横丁</strong>（同重點版），午餐簡單吃。</li>
+      <li data-i18n="r2Li5">巴士回伊勢市／宇治山田，取行李、回程。</li>
+    </ol>
+    <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E4%BC%8A%E5%8B%A2%E7%A5%9E%E5%AE%AE%E5%A4%96%E5%AE%AE" data-i18n="mapGeku">Google 地圖：伊勢神宮外宮</a>
+    <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%AE%87%E6%B2%BB%E5%B1%B1%E7%94%B0%E9%A7%85" data-i18n="mapUjiyamada">Google 地圖：宇治山田駅</a>
+  </div>
+
+  <div class="card route" id="r3">
+    <h3 data-i18n="r3H3">全都去版：二見 → 外宮 → 內宮（交通最卡）</h3>
+    <p data-i18n="r3P">地理上順路，但只有這一班不回頭的排法；<strong>錯過就放棄二見</strong>，改走＋外宮版。</p>
+    <ul class="tl">
+      <li><span class="t">09:00</span><span class="d" data-i18n="r3Tl1">鳥羽搭 <strong>41 系統巴士</strong> → 夫婦岩東口 <span class="time">09:12</span>，步行 5 分到<strong>二見興玉神社</strong>，參拜約 50 分。</span></li>
+      <li><span class="t">10:12</span><span class="d" data-i18n="r3Tl2">巴士 → 伊勢市站 <span class="time">10:37</span>，寄行李。</span></li>
+      <li><span class="t" data-i18n="r3Tl3Time">之後</span><span class="d" data-i18n="r3Tl3"><strong>外宮</strong>（約 30 分）→ 巴士 → <strong>內宮＋おかげ横丁</strong>。</span></li>
+    </ul>
+    <ul>
+      <li data-i18n="r3Li1">二見興玉神社授与所約 7:00–16:15（官方頁面 16:00／16:15 不一致，以當日掲示為準）；御朱印 ¥500。</li>
+      <li data-i18n="r3Li2">12 月看不到夫婦岩間日出，不要期待日出景。</li>
+      <li data-i18n="r3Li3">JR 参宮線<strong>不含</strong>在まわりゃんせ內；巴士 41 系統有含。</li>
+    </ul>
+    <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E4%BA%8C%E8%A6%8B%E8%88%88%E7%8E%89%E7%A5%9E%E7%A4%BE" data-i18n="mapFutami">Google 地圖：二見興玉神社</a>
+  </div>
+
+  <div class="card">
+    <h3 data-i18n="ticketH3">票券範圍提醒</h3>
+    <p data-i18n="ticketP">まわりゃんせ含松阪～賢島電車與三重交通巴士（含 CANばす、41 系統、外宮內宮線），<strong>不含 JR</strong>。今天的移動都在範圍內，不用另外買巴士票。</p>
+  </div>
+
+  <div class="grid two">
+    <div class="card">
+      <h3 data-i18n="fukusukeH3">午餐簡單吃：ふくすけ</h3>
+      <p data-i18n="fukusukeP">伊勢うどん ¥650，<span class="time">10:00–17:00</span>（LO 16:30），年中無休。</p>
+      <p><small data-i18n="lunchNote">季節により異なる，以店頭公告為準。</small></p>
+      <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E3%81%B5%E3%81%8F%E3%81%99%E3%81%91+%E3%81%8A%E3%81%8B%E3%81%92%E6%A8%AA%E4%B8%81" data-i18n="mapFukusuke">Google 地圖：ふくすけ</a>
+    </div>
+    <div class="card">
+      <h3 data-i18n="sushikyuH3">午餐簡單吃：すし久</h3>
+      <p data-i18n="sushikyuP">てこね寿し（梅）¥1,600，<span class="time">11:00–17:00</span>（LO 16:30），無休。</p>
+      <p><small data-i18n="lunchNote">季節により異なる，以店頭公告為準。</small></p>
+      <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E3%81%99%E3%81%97%E4%B9%85+%E3%81%8A%E3%81%8B%E3%81%92%E6%A8%AA%E4%B8%81" data-i18n="mapSushikyu">Google 地圖：すし久</a>
+    </div>
+  </div>
+</section>
+
+<section id="back">
+  <h2 data-i18n="backH2"><span class="day">DAY 2 回程</span>宇治山田／伊勢市 → 大阪難波</h2>
+  <p class="sub" data-i18n="backSub">回程時間未定，先列選項池；平日時刻表，空位未確認。記得先在窗口用「かえり」引換券換券劃位。</p>
+  <div class="ret">
+    <div class="r"><span class="big">15:47／15:49 → 17:40</span><span data-i18n="retNormal">普通特急</span></div>
+    <div class="r"><span class="big">16:41／16:43 → 18:21</span><span data-i18n="retShimakaze">しまかぜ · 加價 ¥1,050／人</span></div>
+    <div class="r"><span class="big">16:47／16:49 → 18:42</span><span data-i18n="retNormal">普通特急</span></div>
+    <div class="r"><span class="big">17:44／17:46 → 19:36</span><span data-i18n="retNormal">普通特急</span></div>
+    <div class="r"><span class="big">18:46／18:48 → 20:35</span><span data-i18n="retNormal">普通特急</span></div>
+    <div class="r"><span class="big">19:31／19:33 → 21:27</span><span data-i18n="retNormal">普通特急</span></div>
+  </div>
+  <p><small data-i18n="backNote">左邊兩個時間依序為宇治山田／伊勢市發車。內宮前巴士回伊勢市／宇治山田約 10–20 分，抓車時把巴士＋取行李時間算進去。</small></p>
+</section>
+
+<section id="check">
+  <h2 data-i18n="checkH2">待確認清單</h2>
+  <p class="sub" data-i18n="checkSub">這些查不到確切答案，不要當成已確認；現場問一句就好。</p>
+  <div class="card dashed">
+    <ul>
+      <li data-i18n="check1">大阪難波特急券売場在改札內外的精確位置（東／西改札口附近都有窗口）。</li>
+      <li data-i18n="check2">10:10 普通特急與 10:40 しまかぜ的空位（窗口查詢）；しまかぜ加價 ¥1,050／人窗口再確認。</li>
+      <li data-i18n="check3">近鐵鳥羽站 coin locker 的位置、價格與空位（手荷物カウンター ¥500／件是已確認的備案）。</li>
+      <li data-i18n="check4">ミキモト真珠島紙本まわりゃんせ入場方式（入口／售票處出示パスポート，待現場確認）。</li>
+      <li data-i18n="check5">飯店：夜鳴拉麵時間、早餐時間（保守 08:30 前到）、退房送站、入住前／退房後寄放行李、宿泊稅是否已含、入湯稅金額。</li>
+      <li data-i18n="check6">晚餐：大阪屋一般定食是否需預約；天びん屋本店與浜辺屋出發前電話確認。</li>
+      <li data-i18n="check7">內宮／外宮御朱印初穂料金額（官方未標示）；二見興玉神社授与所時間以當日掲示為準。</li>
+      <li data-i18n="check8">回程特急空位（劃位時確認）。</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p data-i18n="footerSources"><strong>官方來源</strong>（2026-12-23 上午查證）</p>
+  <ul>
+    <li><a target="_blank" rel="noopener" href="https://www.kintetsu.co.jp/senden/Railway/Ticket/mawaryanse/" data-i18n="srcMawaryanse">近鐵 まわりゃんせ</a></li>
+    <li><a target="_blank" rel="noopener" href="https://www.kintetsu.co.jp/senden/shimakaze/" data-i18n="srcShimakaze">近鐵 しまかぜ</a></li>
+    <li><a target="_blank" rel="noopener" href="https://www.oyado-andon.com/">お宿行灯鳥羽</a></li>
+    <li><a target="_blank" rel="noopener" href="https://aquarium.co.jp/eigyo/" data-i18n="srcAquarium">鳥羽水族館 營業案内</a></li>
+    <li><a target="_blank" rel="noopener" href="https://www.mikimoto-pearl-island.jp/">ミキモト真珠島</a></li>
+    <li><a target="_blank" rel="noopener" href="https://www.isejingu.or.jp/">伊勢神宮</a></li>
+    <li><a target="_blank" rel="noopener" href="https://okageyokocho.com/">おかげ横丁</a></li>
+    <li><a target="_blank" rel="noopener" href="https://futamiokitamajinja.or.jp/">二見興玉神社</a></li>
+  </ul>
+  <p data-i18n="footerNote">行程是選項池不是課表：好玩就多留一會兒，硬性時間（最後入館、入住截止、巴士班次）顧好就好。</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var JA = {
+    langSwitchAria:'言語 / 語言',
+    heroTitle:'伊勢志摩 1泊2日',
+    heroIntro:'大阪難波から出発し、まず鳥羽、次に伊勢へ。ゆっくり回るための候補リストで、決まった時刻だけを明記。まずは優先スポットから、時間があれば追加を。',
+    heroVerified:'情報確認：2026年12月23日午前、公式情報を優先。空席や現地の状況は当日の案内をご確認ください。',
+    legendAria:'凡例の説明',
+    badgeMust:'★ 優先・必見',
+    badgeOpt:'時間があれば',
+    badgeHard:'⏰ 決まった時刻',
+    badgeInfo:'破線枠 ＝ 要確認',
+    navAria:'ページ内ナビゲーション',
+    navGo:'行きの切符購入', navToba:'12/23 鳥羽', navStay:'宿泊', navDinner:'夕食',
+    navIse:'12/24 伊勢', navBack:'帰り', navCheck:'要確認',
+    goH2:'<span class="day">DAY 1 · 12/23（水）</span>出発：大阪難波 → 鳥羽',
+    goSub:'まず紙の「まわりゃんせ」を買い、座席を指定してから改札へ。',
+    goTlH3:'⏰ 決まった時刻（午前）',
+    goTl1:'近鉄<strong>大阪難波駅</strong>に到着し、（近鉄）<strong>特急券売場</strong>を探す。B2改札階、東改札口と西改札口の近くにあり、窓口は <span class="time">5:30–23:20</span>。購入と座席指定を済ませてから改札へ。<br><small>改札の内側・外側の正確な位置は要確認。現地の案内表示を見るか、駅員にお尋ねください。</small>',
+    mapOsakaNamba:'Google マップ：大阪難波駅',
+    goTl2:'<strong>通常の特急</strong> 大阪難波 → <span class="time">12:09</span> 鳥羽（直通）。<span class="badge must">★ この列車の予定</span>',
+    goTl3:'<strong>しまかぜ</strong> 大阪難波 → <span class="time">12:31</span> 鳥羽（水曜運行）。空席があり、列車自体を楽しみたい場合のみ変更。下の比較を参照。',
+    goTl4:'代替の通常特急 → <span class="time">13:09</span> 鳥羽。',
+    goTlNote:'列車は平日ダイヤで確認済み。空席は未確認のため、窓口でご確認ください。',
+    train1H3:'通常の特急 <span class="badge must">★ 早く着くならこちら</span>',
+    train1P:'鳥羽に早く着き、水族館の時間を最も長く取れる。「まわりゃんせ」の特急引換券でそのまま乗車でき、追加料金なし。',
+    train2H3:'しまかぜ <span class="badge opt">体験優先なら変更</span>',
+    train2P:'座席間隔125cm、展望車両とカフェ車両あり。ただし到着は22分遅く、特別車両料金 <strong>¥1,050／人</strong> が別途必要（窓口で再確認）。空席がある場合のみ検討。',
+    passH3:'紙の「まわりゃんせ」 <span class="badge hard">大人 ¥12,100</span>',
+    passLi1:'12/26まで販売、12/29まで利用可。<strong>利用開始日から4日間有効</strong>。本日購入し、本日開始に指定できる。',
+    passLi2:'往復特急引換券、松阪～賢島間の電車乗り放題、三重交通バス（CANばす含む）＋かもめバス、定期船、<strong>23施設への入場</strong>（鳥羽水族館、ミキモト真珠島を含む）を含む。',
+    passLi3:'窓口では現金／クレジットカード可。',
+    passLi4:'<strong>帰りの座席指定について：</strong>「かえり」引換券は特急券窓口で券に引き換えて座席を指定する必要があり、全席指定のためそのまま乗車できない。大阪難波で購入する際に帰りも指定できる（帰りの時刻が未定なら後日でも可）。',
+    passSay:'<strong>窓口ではこう伝える（まず「しまかぜ」の空席と追加料金を聞き、どの列車にするか決める）：</strong>',
+    copyBtn:'日本語の文をコピー',
+    tobaH2:'<span class="day">DAY 1 · 鳥羽</span>まず荷物を預けてから観光',
+    tobaSub:'宿のチェックインは15:00から。到着後はまず駅で荷物を預け、身軽に出発。',
+    tobaWeather:'<b>天気 12/23：</b>日中は晴れのち曇り、約12–14°C。夕方以降は雨に変わり、夜は雨が強まる見込み。折りたたみ傘と防風アウターを持ち、夕食は遅くならないように。',
+    tobaClosure:'<b>休館のお知らせ：</b>鳥羽マルシェは水曜定休。<strong>鳥羽1番街は12/23・12/24休館</strong>（公式12月カレンダー）——買い物・食事・荷物預かりの予定に入れないこと。',
+    luggageH3:'荷物預かり（鳥羽駅）',
+    luggageLi1:'<strong>鳥羽駅手荷物配送カウンター</strong>：近鉄鳥羽駅1番出口付近、一時預かり <strong>¥500／個</strong>、9:00–17:00、預かり受付は16:00まで。',
+    luggageLi2:'近鉄鳥羽駅内にもコインロッカーあり（公式では存在のみ確認。場所／料金／空き状況は要確認）。',
+    mapTobaStation:'Google マップ：鳥羽駅',
+    aquaH3:'鳥羽水族館 <span class="badge must">★ 優先・必見</span>',
+    dtTime:'時間', dtAccess:'アクセス', dtEntry:'入場',
+    aquaTime:'<span class="time">9:30–17:00</span>、最終入館 <span class="time">16:00</span>、年中無休',
+    aquaAccess:'鳥羽駅から徒歩約10分',
+    aquaEntry:'「まわりゃんせ」は<strong>1階のチケット窓口で提示して入館券に引き換える</strong>必要があり、そのまま入館できない',
+    aquaP:'鳥羽到着後の最初の目的地。ゆっくり見て回り、終わった時刻次第で真珠島を追加するか決める。',
+    mapAquarium:'Google マップ：鳥羽水族館',
+    pearlH3:'ミキモト真珠島 <span class="badge opt">時間があれば</span>',
+    pearlTime:'12/23 <span class="time">9:00–17:00</span>、チケット販売は16:00まで',
+    pearlAccess:'鳥羽駅から徒歩約5分',
+    pearlDtAma:'海女の実演',
+    pearlAma:'<span class="time">13:30／14:30／15:30／16:30</span>（荒天時は中止の場合あり）',
+    pearlDtVisit:'見学',
+    pearlVisit:'公式の目安は約1.5–2時間',
+    pearlP:'紙の「まわりゃんせ」での入場：入口／チケット売場でパスポートを提示——<strong>現地で要確認</strong>。',
+    mapPearl:'Google マップ：ミキモト真珠島',
+    stayH2:'<span class="day">宿泊</span>お宿行灯鳥羽',
+    staySub:'三重県鳥羽市小浜町272-46 · 鳥羽駅から徒歩約15分／車で約3分',
+    stayDtCheckin:'チェックイン',
+    stayCheckin:'<span class="time">15:00–18:00</span>（遅くとも18:00までに完了）',
+    stayDtCheckout:'チェックアウト',
+    stayCheckout:'<span class="time">11:00</span> まで',
+    stayDtRoom:'部屋タイプ',
+    stayRoom:'スタンダード海側ツインルーム 29㎡、禁煙、室内シャワールーム（バスタブの記載なし）、無料Wi-Fi',
+    stayDtMeals:'食事',
+    stayMeals:'和朝食付き、<strong>夕食なし</strong>',
+    stayDtShuttle:'送迎',
+    stayShuttle:'無料送迎は<strong>事前予約／連絡が必要</strong>。お迎え <span class="time">14:45–18:00</span>、近鉄側3番出口。運行状況により対応できない場合あり',
+    stayDtBath:'大浴場',
+    stayBath:'<span class="time">16:00–23:00</span>、翌日 <span class="time">6:00–10:00</span>',
+    stayDtFree:'無料サービス',
+    stayFree:'湯上がりアイスと12種類のドリンクが24時間無料。無料の夜鳴きラーメンあり（時間は宿に要確認、下記参照）',
+    mapHotel:'Google マップ：お宿行灯鳥羽',
+    stayCheckH3:'宿泊に関する要確認事項（チェックイン時にフロントへ）',
+    stayCheck1:'夜鳴きラーメンの時間：予約プランで無料の夜食が確認できている。非公式情報では21:00–22:00。<strong>宿に要確認</strong>。',
+    stayCheck2:'朝食時間は公式情報が一致しない（7:30–9:00、LO 8:30／約款では7:00–9:00）。チェックイン時に確認し、安全のため<strong>08:30までにレストランへ</strong>。',
+    stayCheck3:'チェックアウト時の駅への送迎は公式に確認できていないため、チェックイン時にフロントへ。',
+    stayCheck4:'チェックイン前／チェックアウト後の宿での荷物預かりは公式に明記がないため、フロントに要確認。',
+    stayCheck5:'鳥羽市の宿泊税は1人1泊 ¥200（2026-04-01から）。予約料金に含まれるか要確認。入湯税の金額は未確認のため現地の案内に従い、少額の日本円現金を用意。',
+    dinnerH2:'<span class="day">DAY 1 夕食</span>軽く済ませる程度で',
+    dinnerSub:'食事量は少なめで、宿に戻れば夜鳴きラーメンもある。夕方から雨になるため、夕食は遅くならないように。',
+    osakayaH3:'割烹料理 大阪屋 <span class="badge must">★ 第一候補</span>',
+    osakayaP1:'鳥羽駅から徒歩約5分。水曜営業、夜は <span class="time">17:00–20:30</span>（OS 20:00）、木曜定休。',
+    osakayaP2:'大海老フライ定食2尾 ¥2,750、単品2尾 ¥2,200。シェアしやすく量を調整しやすい。',
+    osakayaNote:'通常の定食に予約が必要かは公式に明記なし。',
+    mapOsakaya:'Google マップ：大阪屋',
+    tenbinH3:'天びん屋本店 <span class="badge opt">代替候補</span>',
+    tenbinP:'鳥羽駅から徒歩約5分。掲載サイトの情報では水曜夜 <span class="time">17:00–21:30</span>（LO 21:00）、月曜定休。',
+    tenbinNote:'予約に関する情報が一致しないため、出発前に電話で確認を。予約なしで入れる保証はない。',
+    mapTenbin:'Google マップ：天びん屋本店',
+    hamabeH3:'浜辺屋（小浜町）<span class="badge opt">宿の近く</span>',
+    hamabeP:'営業時間の情報が一致しないため、まず電話で12/23夜の営業・LO・予約の要否を確認してから決める。',
+    mapHamabe:'Google マップ：浜辺屋',
+    iseH2:'<span class="day">DAY 2 · 12/24（木）</span>伊勢：内宮＋おかげ横丁',
+    iseSub:'まずは優先スポットを押さえ、時間があれば追加する。回り方の版を選んでください：',
+    iseWeather:'<b>天気 12/24：</b>早朝は雨の可能性、その後晴れ。最高約15°C、風が強い（約9 m/s）。防風と防寒を最優先に、折りたたみ傘も持参。',
+    tabsAria:'12/24の回り方の版',
+    tabR1:'★ 優先版', tabR2:'＋外宮版', tabR3:'全部回る版（二見含む）',
+    r1H3:'★ 優先版：内宮＋おかげ横丁をゆっくり',
+    r1Li1:'チェックアウト後は荷物を持って移動し（宿に預けて取りに戻ると遠回りになる）、<strong>伊勢市駅手荷物預かり所</strong>（JR側出口の左、¥600／個、9:00–17:30）か宇治山田駅のコインロッカー（数が多い）に預ける。',
+    r1Li2:'<strong>伊勢神宮内宮</strong>：12月の参拝は <span class="time">5:00–17:00</span>。御朱印は <span class="time">6:00–17:00</span> に神楽殿で（初穂料の金額は公式に記載がないため現地で確認）。',
+    r1Li3:'<strong>おかげ横丁</strong>：12月は <span class="time">9:30–17:00</span>、店舗により異なる。飲食店はLO 16:30が多い。昼食はここで軽く（下記参照）。',
+    r1Li4:'内宮前からバスで伊勢市／宇治山田へ戻り（約10–20分）、荷物を受け取って帰りの特急の座席を指定する。',
+    mapNaiku:'Google マップ：伊勢神宮内宮',
+    mapOkage:'Google マップ：おかげ横丁',
+    mapIseshi:'Google マップ：伊勢市駅',
+    r2H3:'＋外宮版：時間があれば1か所追加、優先は外宮',
+    r2Li1:'荷物は伊勢市駅に預ける（優先版と同じ）。',
+    r2Li2:'<strong>伊勢神宮外宮</strong>：伊勢市駅から徒歩約5分、参拝は約30分。御朱印は6:00–17:00に神楽殿で。',
+    r2Li3:'外宮 → 内宮はバスで10–19分、本数も多く、ほとんど遠回りにならない。',
+    r2Li4:'<strong>内宮＋おかげ横丁</strong>（優先版と同じ）、昼食は軽く。',
+    r2Li5:'バスで伊勢市／宇治山田へ戻り、荷物を受け取って帰路へ。',
+    mapGeku:'Google マップ：伊勢神宮外宮',
+    mapUjiyamada:'Google マップ：宇治山田駅',
+    r3H3:'全部回る版：二見 → 外宮 → 内宮（交通が最も厳しい）',
+    r3P:'地理的には順路だが、引き返さない回り方はこの便のみ。<strong>乗り遅れたら二見はあきらめ</strong>、＋外宮版に切り替える。',
+    r3Tl1:'鳥羽から<strong>41系統バス</strong> → 夫婦岩東口 <span class="time">09:12</span>、徒歩5分で<strong>二見興玉神社</strong>、参拝は約50分。',
+    r3Tl2:'バス → 伊勢市駅 <span class="time">10:37</span>、荷物を預ける。',
+    r3Tl3Time:'その後',
+    r3Tl3:'<strong>外宮</strong>（約30分）→ バス → <strong>内宮＋おかげ横丁</strong>。',
+    r3Li1:'二見興玉神社の授与所は約7:00–16:15（公式ページでは16:00／16:15と一致しないため当日の掲示に従う）。御朱印 ¥500。',
+    r3Li2:'12月は夫婦岩の間からの日の出は見られないため、日の出の景色は期待しないこと。',
+    r3Li3:'JR参宮線は「まわりゃんせ」に<strong>含まれない</strong>。41系統バスは含まれる。',
+    mapFutami:'Google マップ：二見興玉神社',
+    ticketH3:'切符の範囲に関する注意',
+    ticketP:'「まわりゃんせ」には松阪～賢島間の電車と三重交通バス（CANばす、41系統、外宮内宮線を含む）が含まれ、<strong>JRは含まれない</strong>。本日の移動はすべて範囲内のため、バスの切符を別途買う必要はない。',
+    fukusukeH3:'軽い昼食：ふくすけ',
+    fukusukeP:'伊勢うどん ¥650、<span class="time">10:00–17:00</span>（LO 16:30）、年中無休。',
+    lunchNote:'季節により異なるため、店頭の案内をご確認ください。',
+    mapFukusuke:'Google マップ：ふくすけ',
+    sushikyuH3:'軽い昼食：すし久',
+    sushikyuP:'てこね寿し（梅）¥1,600、<span class="time">11:00–17:00</span>（LO 16:30）、無休。',
+    mapSushikyu:'Google マップ：すし久',
+    backH2:'<span class="day">DAY 2 帰り</span>宇治山田／伊勢市 → 大阪難波',
+    backSub:'帰りの時刻は未定のため、候補を並べておく。平日ダイヤ、空席は未確認。先に窓口で「かえり」引換券を券に引き換えて座席を指定すること。',
+    retNormal:'通常の特急',
+    retShimakaze:'しまかぜ · 追加料金 ¥1,050／人',
+    backNote:'左の2つの時刻は順に宇治山田／伊勢市の発車時刻。内宮前から伊勢市／宇治山田へのバスは約10–20分。列車を選ぶ際はバスと荷物の受け取り時間も含めて計算を。',
+    checkH2:'要確認リスト',
+    checkSub:'これらは確かな答えが得られていないため、確認済みとは扱わないこと。現地で一言聞けば済む。',
+    check1:'大阪難波の特急券売場が改札の内側・外側のどこにあるかの正確な位置（東／西改札口の近くに窓口あり）。',
+    check2:'10:10の通常特急と10:40の「しまかぜ」の空席（窓口で確認）。「しまかぜ」の追加料金 ¥1,050／人は窓口で再確認。',
+    check3:'近鉄鳥羽駅のコインロッカーの場所・料金・空き状況（手荷物カウンター ¥500／個は確認済みの代替案）。',
+    check4:'ミキモト真珠島での紙の「まわりゃんせ」の入場方法（入口／チケット売場でパスポートを提示、現地で要確認）。',
+    check5:'宿：夜鳴きラーメンの時間、朝食時間（安全のため08:30までに）、チェックアウト時の送迎、チェックイン前／チェックアウト後の荷物預かり、宿泊税が含まれるか、入湯税の金額。',
+    check6:'夕食：大阪屋の通常の定食に予約が必要か。天びん屋本店と浜辺屋は出発前に電話で確認。',
+    check7:'内宮／外宮の御朱印の初穂料の金額（公式に記載なし）。二見興玉神社の授与所の時間は当日の掲示に従う。',
+    check8:'帰りの特急の空席（座席指定時に確認）。',
+    footerSources:'<strong>公式情報源</strong>（2026年12月23日午前に確認）',
+    srcMawaryanse:'近鉄 まわりゃんせ',
+    srcShimakaze:'近鉄 しまかぜ',
+    srcAquarium:'鳥羽水族館 営業案内',
+    footerNote:'この旅程は時間割ではなく候補リスト。楽しければ長く滞在し、決まった時刻（最終入館、チェックイン締切、バスの便）だけ守ればよい。'
+  };
+  var TITLES = {'zh-Hant':'伊勢志摩兩天一夜｜12/23–12/24', 'ja':'伊勢志摩 1泊2日｜12/23–12/24'};
+  var COPY_MSG = {
+    'zh-Hant':{done:'已複製 ✓', fail:'複製失敗，請長按文字選取'},
+    'ja':{done:'コピーしました ✓', fail:'コピーに失敗しました。文字を長押しして選択してください'}
+  };
+  var STORAGE_KEY = 'ise-shima-lang';
+  var currentLang = 'zh-Hant';
+
+  var i18nEls = Array.prototype.slice.call(document.querySelectorAll('[data-i18n]'));
+  i18nEls.forEach(function(el){ el._zhHtml = el.innerHTML; });
+  var ariaEls = Array.prototype.slice.call(document.querySelectorAll('[data-i18n-aria]'));
+  ariaEls.forEach(function(el){ el._zhAria = el.getAttribute('aria-label'); });
+  var langBtns = Array.prototype.slice.call(document.querySelectorAll('[data-lang-btn]'));
+
+  function applyLang(lang){
+    currentLang = (lang === 'ja') ? 'ja' : 'zh-Hant';
+    document.documentElement.lang = currentLang;
+    document.title = TITLES[currentLang];
+    i18nEls.forEach(function(el){
+      var key = el.getAttribute('data-i18n');
+      el.innerHTML = (currentLang === 'ja' && JA[key] !== undefined) ? JA[key] : el._zhHtml;
+    });
+    ariaEls.forEach(function(el){
+      var key = el.getAttribute('data-i18n-aria');
+      el.setAttribute('aria-label', (currentLang === 'ja' && JA[key] !== undefined) ? JA[key] : el._zhAria);
+    });
+    langBtns.forEach(function(btn){
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-lang-btn') === currentLang ? 'true' : 'false');
+    });
+    var msg = document.getElementById('copyMsg');
+    if (msg) msg.textContent = '';
+  }
+
+  function detectLang(){
+    var stored = null;
+    try { stored = window.localStorage.getItem(STORAGE_KEY); } catch (e) { stored = null; }
+    if (stored === 'ja' || stored === 'zh-Hant') return stored;
+    var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+    var first = String(langs[0] || '').toLowerCase();
+    if (first.indexOf('ja') === 0) return 'ja';
+    if (first.indexOf('zh') === 0) return 'zh-Hant';
+    return 'zh-Hant';
+  }
+
+  langBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var lang = btn.getAttribute('data-lang-btn');
+      applyLang(lang);
+      try { window.localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+    });
+  });
+
+  applyLang(detectLang());
+
+  var btn=document.getElementById('copyBtn'),msg=document.getElementById('copyMsg');
+  btn.addEventListener('click',function(){
+    var text=document.getElementById('jpText').textContent.trim();
+    function done(){msg.textContent=COPY_MSG[currentLang].done;setTimeout(function(){msg.textContent='';},2500);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){fallback();});
+    }else{fallback();}
+    function fallback(){
+      var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);
+      ta.select();try{document.execCommand('copy');done();}catch(e){msg.textContent=COPY_MSG[currentLang].fail;}
+      document.body.removeChild(ta);
+    }
+  });
+  var tabs=document.querySelectorAll('.tabs [data-route]');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click',function(){
+      tabs.forEach(function(t){t.setAttribute('aria-selected','false');});
+      tab.setAttribute('aria-selected','true');
+      document.querySelectorAll('.route').forEach(function(r){r.classList.remove('on');});
+      document.getElementById(tab.getAttribute('data-route')).classList.add('on');
+    });
+  });
+})();
+</script>
+</body>
+</html>
